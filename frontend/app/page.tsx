@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 
 type BackendStatus = {
   status: string;
@@ -7,6 +8,8 @@ type BackendStatus = {
 };
 
 async function BackendConnection() {
+  await connection();
+
   let data: BackendStatus;
 
   try {
@@ -18,7 +21,7 @@ async function BackendConnection() {
 
     const response = await fetch(`${baseUrl}/api/status`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(90000),
     });
 
     if (!response.ok) {
