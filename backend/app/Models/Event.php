@@ -22,6 +22,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Event extends Model
 {
+    protected $appends = ['banner_url'];
+
+    public function getBannerUrlAttribute(): ?string
+    {
+        return $this->banner_path ? '/backend/api/events/'.$this->id.'/banner' : null;
+    }
+
     protected function casts(): array
     {
         return [

@@ -1,46 +1,28 @@
-# Paper revisions for Step 1
+# Paper replacement notes — implemented baseline
 
-Apply these replacements to the editable manuscript. This package does not alter the uploaded PDF. The text describes the selected plan, not a completed application.
+These notes describe code included in the replacement package. They do not establish that the files have been installed or deployed. Use past tense for implementation you have actually reviewed; use verified deployment claims only after checking your own live system.
 
-## Chapter 3 – Technologies Used
+## Technologies and implementation
 
-SorSU Eventify is planned as a web-based application with a separate frontend and backend. Next.js, React, and TypeScript will be used to develop the user interface. Tailwind CSS will support responsive page layouts and styling. Laravel, a PHP framework, will handle authentication, authorization, input validation, event management, registration processing, and attendance recording. MySQL will store the related application records. The frontend will communicate with Laravel through HTTP endpoints returning JSON responses. Laravel Sanctum's SPA authentication will be used to connect the first-party frontend to Laravel's session authentication and CSRF protection.
+SorSU Eventify uses Next.js, React, TypeScript and Tailwind CSS for its browser interface. Laravel implements JSON endpoints, session authentication through Sanctum, role and ownership authorization, validation, event publication, registration and manual attendance. MySQL is the local target database; TiDB is the selected hosted MySQL-compatible database. Laravel migrations define relational constraints and Eloquent models provide relationships. The frontend forwards same-origin requests through `/backend/*` to Laravel. Passwords are hashed, mutations use CSRF protection, and persistent database sessions support login.
 
-| Technology | Planned purpose |
-| --- | --- |
-| Next.js / React | Application pages, navigation, forms, and dashboards |
-| TypeScript | Typed frontend application code |
-| Tailwind CSS | Responsive interface styling |
-| PHP / Laravel | Server-side logic, authorization, validation, and endpoints |
-| MySQL | Relational storage for users, categories, events, registrations, and attendance |
-| Laravel Sanctum | First-party session authentication between frontend and backend |
-| Git | Version control and collaboration |
-| Web browser | Access to the deployed application |
+The student interface provides event search and category filtering, event details, registration/cancellation, and My events with attendance status. Organizers create drafts, publish eligible events, manage their own event participants and record attendance. Administrators manage account roles/activation, categories and event oversight. A report summarizes registered, cancelled, present, absent and unrecorded participants; its attendance rate is provisional while attendance remains unrecorded. The report can be printed. Banner uploads use validated JPG/PNG/WebP images; persistent production storage still requires account configuration.
 
-Dependency files identify Laravel 13 and Next.js 16 in the current source snapshot. The final documentation should record the versions actually installed and deployed.
+## Chapter 5: walkthrough to document with actual screenshots
 
-## Chapter 4 – Frontend Development
+Record your actual execution of: organizer draft/publish → student login/search/register → My events → organizer Present → student attendance display. Also document duplicate/full/deadline rejection, cancellation/re-registration, ownership restriction and administrator account/category management. Use your actual event names, dates and screenshots. Describe observed behavior and limitations rather than invented usability scores or measured time savings.
 
-The frontend will be developed using Next.js, React, TypeScript, and Tailwind CSS. It will provide student event discovery, account forms, My Events, organizer management pages, and administrator pages. The interface will display information returned by Laravel and show validation errors and workflow status messages. Layouts will be designed for desktop and mobile browser use.
+## Actual inputs still needed
 
-## Chapter 4 – Backend Development
+- Chapter 2 existing process: observer/interview date, participants and consent where applicable, how announcements/registration/attendance currently happen, actual problems and evidence. Remove “possible” descriptions and leftover observation notes only after replacing them with evidence.
+- Team contributions: names, assigned roles and actual work done. Four required role labels: System Analyst/Project Leader; Frontend/UI-UX; Backend/Database; Documentation Writer/Researcher. Each member must understand their own contribution.
+- Screenshots: capture only the installed/live current version; label each figure accurately. No placeholders presented as completed evidence.
+- Diagrams: use the existing five entities and implemented role/workflow rules; include actual field names from migrations. Do not add unsupported entities or features.
+- Final improvement: instructor-approved technology and the actual change from the preserved Midterm baseline. QR codes or AI are still proposals.
+- AI records: include at least six actual prompts spanning scaffolding, frontend, backend/database, and debugging/refactoring. Quote your real prompts; identify tool, purpose, your evaluation and actual edits. Do not invent prompts or claim you reviewed code before you did.
+- References: cite Laravel, Next.js, Tailwind, MySQL/TiDB documentation plus genuinely read related work; use the school's required citation style.
+- Defense: follow the original required presentation items, assign explanations and rehearse the live scenario. Confirm the actual schedule with your adviser.
 
-Laravel will provide the server-side functionality through application endpoints. These endpoints will process authentication, enforce role and event-ownership permissions, validate inputs, manage event records, enforce registration rules, and record attendance. Laravel will remain the authority for business rules even when the frontend performs preliminary form validation.
+## Limits to acknowledge
 
-## Chapter 4 – Database Development
-
-MySQL will store user accounts, categories, events, registrations, and attendance records. Laravel migrations will define the schema and constraints, while Eloquent models will represent relationships. Registration and attendance records will be linked through foreign keys and unique constraints to prevent duplicate records.
-
-## Chapter 4 – Integration and Deployment
-
-The Next.js frontend will communicate with the Laravel backend through HTTP requests. Authentication configuration will include session cookies, CSRF protection, and permitted frontend origins. Deployment will provide compatible frontend and PHP runtimes, a persistent MySQL database, and persistent banner storage. The complete workflow will be verified on the deployed application before completed functionality is reported in the paper.
-
-## Consistency edits elsewhere
-
-- Replace Bootstrap references with Tailwind CSS where they describe the selected implementation.
-- Replace Blade-interface assumptions with Next.js interface descriptions.
-- Keep MySQL as the target database; do not claim it is connected until verified.
-- Describe registration, authentication, reporting, and attendance as planned until implemented.
-- Update Chapter 5 only after actual implementation and demonstration.
-- Do not invent existing-campus observations, deployment results, user feedback, or measured benefits.
-- Preserve the Final-only status of the approved emerging-technology requirement.
+Local checks used SQLite and PHP 8.5, not the production TiDB service. Concurrent last-seat behavior needs MySQL/TiDB validation. Production cookies, storage durability, actual deployment, campus observations and user acceptance remain unverified. Password reset/email, QR attendance, AI recommendations and a calendar are not included in this baseline package.

@@ -1,54 +1,31 @@
-# Architecture decision: retain Next.js and Laravel
+# Implemented architecture
 
-Date: December 2, 2026
-Status: selected implementation direction for Step 1; runtime integration remains unimplemented.
+Prepared December 9, 2026, using recovered main commit `6dafe65` plus the authentication work described in the conversation. Existing unpushed files could not be inspected. This package supersedes their matching paths.
 
-## Decision
+## Request boundary
 
-Retain the existing Next.js frontend and Laravel backend. Use TypeScript and Tailwind CSS for the interface, and MySQL for relational persistence. Use Laravel Sanctum's SPA session authentication for the first-party frontend.
+The browser loads Next.js and calls relative `/backend/*` URLs. Next.js rewrites these to Laravel using the server-only `API_BASE_URL`. Laravel owns identity, permissions, validation and database writes. This keeps browser cookies on the frontend host even though the two Render services have different names. Do not set SESSION_DOMAIN to the backend's Render hostname.
 
-The earlier Blade/Bootstrap proposal is superseded. Do not add a second application interface through Laravel UI, Blade authentication screens, or Bootstrap scaffolding. Retain any framework default welcome page until it is replaced or removed during implementation.
+Sanctum stateful requests use database-backed sessions. Mutations first request `/sanctum/csrf-cookie`, then send the decoded XSRF-TOKEN as X-XSRF-TOKEN. Passwords are hashed by the User model; browser localStorage does not hold authentication tokens. Laravel returns JSON 401/403 rather than redirecting API requests.
 
-## Boundaries
+## Data and business rules
 
-| Concern | Owner |
-| --- | --- |
-| Event cards, forms, navigation, dashboards, status displays | Next.js |
-| Request validation and user-facing error rendering | Laravel validates; Next.js displays errors |
-| Role checks, event ownership, capacity, deadlines, attendance rules | Laravel |
-| Persistence, transactions, unique constraints, foreign keys | Laravel and MySQL |
-| Authentication identity and session | Laravel |
-| UI session state and role-based navigation | Next.js; Laravel remains authoritative |
-| Banner validation and storage | Laravel, with persistent production storage |
+Existing migrations are retained. Users have one role and activation flag; categories can be deactivated. Events belong to an organizer and category. Registration has a unique user/event pair; attendance has a unique registration. Foreign keys preserve referential integrity.
 
-Frontend validation improves usability; every rule must also be enforced by Laravel. Do not create a second user/password database or duplicate authorization rules in Next.js as the authority.
+- Events: draft → published → completed; draft/published may become cancelled. Completed/cancelled events cannot be edited. Publication requires an active category and future event/deadline.
+- Registration: registered ↔ cancelled, with the original row reused. Only published events before both deadline and start accept registrations. NULL capacity means unlimited. Capacity counts active registrations only.
+- Register/cancel operations lock the event row within a transaction. The unique key remains a second defense against duplicates. Last-seat behavior under concurrent MySQL/TiDB connections still needs a production-like check.
+- Present marking opens at start; Absent marking and finalization open after end. Finalization marks active unrecorded registrants Absent and completes the event. Cancelled registrations/events do not have applicable attendance.
+- Organizer can manage only owned events. Admin can inspect/edit/cancel and correct/finalize attendance; event creation/publication belongs to organizers.
+- Public signup creates students. Admin grants organizer privileges. Removal/deactivation of the last active admin is blocked; organizers with unfinished draft/published events cannot be demoted/deactivated.
+- Cancellation retains registration history. No attendance record means Not yet recorded.
 
-## Authentication direction
-
-Use Sanctum SPA session cookies and CSRF protection. Implement register, login, current-user, and logout endpoints in a later milestone. New accounts are students regardless of submitted role fields. Administrators grant organizer permissions.
-
-Use one consistent hostname locally, such as localhost, with separate frontend/backend ports. Configure frontend credentials, CSRF handling, allowed origins, and stateful domains when integrating authentication.
-
-For production, plan frontend and backend under a shared parent domain (for example, app.example.edu and api.example.edu), or a verified same-origin reverse proxy. These are topology examples, not acquired domains. Confirm hosting and cookie/session configuration before deploying authentication. Unrelated provider domains are not the assumed Sanctum SPA arrangement.
-
-Keep application secrets and database credentials in the backend. Frontend variables exposed to the browser may contain public configuration such as an API base URL, never secrets.
-
-## Data direction
-
-Five business entities: users, categories, events, registrations, attendances. Use conventional Laravel IDs and matching foreign-key types. One student/event registration; at most one attendance row per registration. Store times consistently and display schedules in Asia/Manila. Full schema and migration implementation belong to Step 5.
-
-## Baseline scope
-
-Student: account access, published event discovery, registration/cancellation, My Events, attendance status.
-
-Organizer: own-event creation/publication, participant list, manual attendance, basic event report.
-
-Administrator: organizer permissions, account activation, categories, system oversight.
-
-Final enhancement: one instructor-approved emerging technology after the Midterm baseline is preserved. QR attendance and AI recommendations remain proposals, not completed features or approved selections.
+Schedules are serialized in UTC; input and display use Asia/Manila. Production database sessions/cache use TiDB. Production banners require private S3-compatible persistent storage; Laravel serves the image through a permission-aware endpoint. No publicly writable bucket is required.
 
 ## References
 
-- Sanctum SPA authentication: https://laravel.com/docs/13.x/sanctum#spa-authentication
-- Framework versions: repository dependency manifests and lock files reviewed from the uploaded ZIP.
-- Deliverables: uploaded ADET 1 course guidelines.
+- https://laravel.com/docs/13.x/sanctum
+- https://laravel.com/docs/13.x/authorization
+- https://laravel.com/docs/13.x/database
+- https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
+- https://render.com/docs/disks
