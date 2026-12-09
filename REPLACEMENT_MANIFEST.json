@@ -1,0 +1,415 @@
+{
+  "title": "SorSU Eventify replacement files",
+  "prepared": "2026-12-09",
+  "baseline_commit": "6dafe65",
+  "verification": {
+    "phpunit_tests": 25,
+    "assertions": 96,
+    "lint": "passed",
+    "production_build": "passed",
+    "real_proxy_http_workflow": "passed",
+    "production_verified": false
+  },
+  "files": [
+    {
+      "path": "APPLY_UPDATES.md",
+      "sha256": "b778fb0d8175d3be95ec08bd9357ee1afbfb985eccb806877b97812d09434c46",
+      "bytes": 5657
+    },
+    {
+      "path": "README.md",
+      "sha256": "14fff503648dd4770c7a35c5ddd7242acb2aa671070edf44e0cada20f5b8be41",
+      "bytes": 1417
+    },
+    {
+      "path": "backend/app/Console/Commands/CreateAdmin.php",
+      "sha256": "b993f717b5a0c1ec7261c22f03b1a7b24fcd6e08a18ab10ca4b394341a96551d",
+      "bytes": 1330
+    },
+    {
+      "path": "backend/app/Http/Controllers/AdminController.php",
+      "sha256": "ba28f5ba05af558322a75a82b27aa418123d8eb707097354c4dfb9c056a39939",
+      "bytes": 2860
+    },
+    {
+      "path": "backend/app/Http/Controllers/AttendanceController.php",
+      "sha256": "05b2f20492882fad1cac018d71cee9d57109901d8a61610623e0a8bb0d49128e",
+      "bytes": 3868
+    },
+    {
+      "path": "backend/app/Http/Controllers/AuthController.php",
+      "sha256": "adf9eb4490ccc1e6780bb287e365fba8d0b9e572794022490a7e5c0a36405d2e",
+      "bytes": 2857
+    },
+    {
+      "path": "backend/app/Http/Controllers/DashboardController.php",
+      "sha256": "61958334667fa1e633ea2ff4fb426e16602dc44ff60413b80a1193857846850d",
+      "bytes": 1336
+    },
+    {
+      "path": "backend/app/Http/Controllers/EventController.php",
+      "sha256": "44bb91999366c7bb41e8448d0a58a1e4b1cb1507cd04a3d936e50866f160c6a4",
+      "bytes": 7236
+    },
+    {
+      "path": "backend/app/Http/Controllers/RegistrationController.php",
+      "sha256": "88c91aaddfe508496cfda134d2e13e1b97138f01c0039e73cff46b130f9b2b76",
+      "bytes": 2637
+    },
+    {
+      "path": "backend/app/Http/Middleware/EnsureAccountIsActive.php",
+      "sha256": "cacdc14a278d8b4a4d79d676a8570bc3550fb3eca46a1fc3bea9fa36d209256f",
+      "bytes": 691
+    },
+    {
+      "path": "backend/app/Http/Middleware/EnsureUserHasRole.php",
+      "sha256": "86e2ac5e70ccde11f69d8b0fae60fc5d5a87b536559f6b71ed16522577f860bb",
+      "bytes": 477
+    },
+    {
+      "path": "backend/app/Http/Requests/EventRequest.php",
+      "sha256": "081cd91bd9c592affa0156b15c92d5c98fd13e9a48abb9a25eb04b5b966c2eb5",
+      "bytes": 1277
+    },
+    {
+      "path": "backend/app/Models/Attendance.php",
+      "sha256": "e62238391a51793c2d8473c6e557c94cf514fa89948c220ae5aaa36eb248d158",
+      "bytes": 613
+    },
+    {
+      "path": "backend/app/Models/Category.php",
+      "sha256": "298a00478e3efd23a433767ede15a5e400f31133d60f10c5ec4efc7c79c3562f",
+      "bytes": 486
+    },
+    {
+      "path": "backend/app/Models/Event.php",
+      "sha256": "cb1c78b91ca627653c91f5e4017a9e6386c986704adeeaf8f86491222a4da8a9",
+      "bytes": 1409
+    },
+    {
+      "path": "backend/app/Models/Registration.php",
+      "sha256": "05ac7fcaf5fa6bc64249777d8b84aa18c3e0a75d61d43ec4bea3365049cd7af2",
+      "bytes": 816
+    },
+    {
+      "path": "backend/app/Models/User.php",
+      "sha256": "e830a93957a30e6d6bade564d51432c23dc36b3d635e12745123d29543e6067e",
+      "bytes": 1241
+    },
+    {
+      "path": "backend/app/Policies/EventPolicy.php",
+      "sha256": "8c52a7f6464a773b593116819cd0171dac104586e0d6c81d2bb487dc6aa3f482",
+      "bytes": 302
+    },
+    {
+      "path": "backend/app/Providers/AppServiceProvider.php",
+      "sha256": "1199e21f3a3318225f1be52fed22cf534d3fcebc81452cd8c9805277089aac7d",
+      "bytes": 763
+    },
+    {
+      "path": "backend/bootstrap/app.php",
+      "sha256": "432e642c6505f1d6498567e89c53a3d37242c317781ffaae6663918e21b79026",
+      "bytes": 1010
+    },
+    {
+      "path": "backend/composer.json",
+      "sha256": "82f98ed7aa29196b8f9cb02f3bae8f83db9b088d6e5d4057dd9c2bfdb94aeffb",
+      "bytes": 2793
+    },
+    {
+      "path": "backend/composer.lock",
+      "sha256": "f37747262b930ee9b17445802b41bed3c8617e24484b5d1c80c6711870b13153",
+      "bytes": 348755
+    },
+    {
+      "path": "backend/config/eventify.php",
+      "sha256": "7b8641d9129337c682ad8138c36bf0bd83b34f7757b765acf3d62d500fd1548f",
+      "bytes": 70
+    },
+    {
+      "path": "backend/config/sanctum.php",
+      "sha256": "f8ae35944312702e9004765c753e16ec8b0cb0a7bcc3f379efa250bfd7a53753",
+      "bytes": 3105
+    },
+    {
+      "path": "backend/database/factories/CategoryFactory.php",
+      "sha256": "ce7de9983410d6a00fc9a26bed920211dfbafe2816dbdb1565e3350e5305ef20",
+      "bytes": 367
+    },
+    {
+      "path": "backend/database/factories/EventFactory.php",
+      "sha256": "77691e7eab620a545e6112ba2a59ee36741443d0fb3779dde113d8f8b85e2f35",
+      "bytes": 639
+    },
+    {
+      "path": "backend/database/migrations/0001_01_01_000000_create_users_table.php",
+      "sha256": "10d79883bc08ce46510f9ad8b1830b4d06d586dc56ae2c8bac3b3e491f69a90f",
+      "bytes": 1473
+    },
+    {
+      "path": "backend/database/migrations/0001_01_01_000001_create_cache_table.php",
+      "sha256": "fbb4665e5a977e71df4e74ec75b3c06ca4f17ad0de7138fe9786639189978e77",
+      "bytes": 873
+    },
+    {
+      "path": "backend/database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "sha256": "df4910687180313a14a3f96a8bddd808ae145ed1b107cd772caf865c0dc2b746",
+      "bytes": 1883
+    },
+    {
+      "path": "backend/database/migrations/2026_12_02_023018_add_eventify_fields_to_users_table.php",
+      "sha256": "89adf401b5ccda61324c82323a0eb6a698f869cfbedd197409cb7307952cae67",
+      "bytes": 1111
+    },
+    {
+      "path": "backend/database/migrations/2026_12_02_023024_create_categories_table.php",
+      "sha256": "6774519efc79070edaf7dba5c490731cdaa0305f735b369043a77a81fb7160af",
+      "bytes": 607
+    },
+    {
+      "path": "backend/database/migrations/2026_12_02_023025_create_events_table.php",
+      "sha256": "572314989aff810fdea3fb2fb3fda10e5e2824728e6a224a039e1ac06ad4838f",
+      "bytes": 1373
+    },
+    {
+      "path": "backend/database/migrations/2026_12_02_023026_create_registrations_table.php",
+      "sha256": "00978df036d8b0f4a79d8bae5ec5711edd8bde3fa8dad8fc37ff6e18a8c2bbf4",
+      "bytes": 1054
+    },
+    {
+      "path": "backend/database/migrations/2026_12_02_023028_create_attendances_table.php",
+      "sha256": "3e3604a914c86abd2c48e752bbc88fa2ab36c5c53f4c411a13fa28bd74e731e2",
+      "bytes": 901
+    },
+    {
+      "path": "backend/database/migrations/2026_12_02_024704_create_personal_access_tokens_table.php",
+      "sha256": "c81ecde85ea5072188c468dcaf79776728b6eb8f684d63fc0d88a4908484ca75",
+      "bytes": 863
+    },
+    {
+      "path": "backend/database/seeders/DatabaseSeeder.php",
+      "sha256": "7ed45630c8f40e5e7c7565222777069348a288d71f04fb8da40c8be29816451a",
+      "bytes": 8909
+    },
+    {
+      "path": "backend/phpunit.xml",
+      "sha256": "493369cfb7feea104da4bec214c2cc6526ca2f1b9d937c50a2961fc59cb61aaf",
+      "bytes": 1322
+    },
+    {
+      "path": "backend/routes/api.php",
+      "sha256": "fed682c569b752326e153fd9c364f6d3ecec85eb15f610ef9a77d68e9264e654",
+      "bytes": 2601
+    },
+    {
+      "path": "backend/routes/web.php",
+      "sha256": "f75243ce7a4ec4c638bcdca99896bbfb90a532bb7881ab03399ed4a22bf0a6e2",
+      "bytes": 577
+    },
+    {
+      "path": "backend/tests/Feature/EventifyWorkflowTest.php",
+      "sha256": "5b866ee90942f2d555b2a5fe05bcd0bfb265cf811db479ebb9dddd7fa29cef5e",
+      "bytes": 14153
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "8051f1ae6d71aefb5465b69676686eafc32f0191ecede4f5f14ada4a595fbb81",
+      "bytes": 3125
+    },
+    {
+      "path": "docs/development-plan.md",
+      "sha256": "e3d9d5e72edcab05c45b792aced1ba4879190a667b023e8b5ed9118899b53211",
+      "bytes": 1618
+    },
+    {
+      "path": "docs/paper-revisions.md",
+      "sha256": "cd6bce15907b659e9dee258db4f195ce368c1df44be27f4c4c44b30be1174784",
+      "bytes": 4158
+    },
+    {
+      "path": "docs/production-checklist.md",
+      "sha256": "a7fe593bacd6694822ff54228b5464de6a41d004124333d3b9973c4c016a0a5b",
+      "bytes": 4681
+    },
+    {
+      "path": "docs/verification.md",
+      "sha256": "4e4b0192de82ea4affefe5f419ab5146633f49b74a93453800933fe92d7f6bcc",
+      "bytes": 1279
+    },
+    {
+      "path": "frontend/app/admin/categories/page.tsx",
+      "sha256": "b28c617d123ac3b92e490328bf7545ba8b91d0bc4206fd94f342bd20f54a677d",
+      "bytes": 113
+    },
+    {
+      "path": "frontend/app/admin/events/page.tsx",
+      "sha256": "055e2a9225bbdffdb80370b7c0ef6ea339aea56b77bbbb629a8001f1f4a5aec3",
+      "bytes": 124
+    },
+    {
+      "path": "frontend/app/admin/page.tsx",
+      "sha256": "fd1b419ac53ec4efc1f4d62ff2c3121bb93d8fc84d30cc8ec42d05bd84fe7938",
+      "bytes": 121
+    },
+    {
+      "path": "frontend/app/admin/users/page.tsx",
+      "sha256": "e8331ea4ca71ad34cee9714e4602f794c99d431d298c70f62343add8444f4b72",
+      "bytes": 103
+    },
+    {
+      "path": "frontend/app/events/[id]/page.tsx",
+      "sha256": "61f34ff98650a0dddecf9a5a3dcc74574163c1d390ad9a080387470cc931af9c",
+      "bytes": 205
+    },
+    {
+      "path": "frontend/app/events/page.tsx",
+      "sha256": "03e6daedf0028b7215f7135f2d299a2cef8513aa4c3fb129cff3eeea9de19704",
+      "bytes": 116
+    },
+    {
+      "path": "frontend/app/globals.css",
+      "sha256": "942ef102f09c677db5f39196a2864f3f254e387112c443f5fb8e2699f3d72e80",
+      "bytes": 6636
+    },
+    {
+      "path": "frontend/app/layout.tsx",
+      "sha256": "3273d7748aceae94d8444f19fde587f2315fa3788c3c39d8b360876b525a8932",
+      "bytes": 598
+    },
+    {
+      "path": "frontend/app/login/page.tsx",
+      "sha256": "d4ef89ee0abea739ff2e224d9632a5c58d788ed0ea032bebe50be899efc40d37",
+      "bytes": 107
+    },
+    {
+      "path": "frontend/app/organizer/events/[id]/edit/page.tsx",
+      "sha256": "3c222392847525e4d01251964245bea64d30a5b0063b5271b0e0b8d799c64e9d",
+      "bytes": 208
+    },
+    {
+      "path": "frontend/app/organizer/events/[id]/page.tsx",
+      "sha256": "8e325ce5a57e9d83123e3baec55cc49fce45e8f79e8bebec9e6f3b2452614c1b",
+      "bytes": 203
+    },
+    {
+      "path": "frontend/app/organizer/events/new/page.tsx",
+      "sha256": "1e6f1324389c72611f903550304a47e218d6352c76b8edc3a07041215ac48d4f",
+      "bytes": 112
+    },
+    {
+      "path": "frontend/app/organizer/events/page.tsx",
+      "sha256": "49d0f3451204b1d25659d912e8b6d85cacf7b58c5481f48bfeb1deb3cd744ecd",
+      "bytes": 118
+    },
+    {
+      "path": "frontend/app/organizer/page.tsx",
+      "sha256": "eb23cc287c30c21e8ab962afe6ffc6f3052474f561b8d8b65e087db322dee29a",
+      "bytes": 125
+    },
+    {
+      "path": "frontend/app/page.tsx",
+      "sha256": "03e6daedf0028b7215f7135f2d299a2cef8513aa4c3fb129cff3eeea9de19704",
+      "bytes": 116
+    },
+    {
+      "path": "frontend/app/register/page.tsx",
+      "sha256": "58d38f04dc4801ab581bc2d48ebe2f7a63b5f825caa2f14f6e580f66ab8d67ec",
+      "bytes": 116
+    },
+    {
+      "path": "frontend/app/student/my-events/page.tsx",
+      "sha256": "0c65d3f9a63520a2ab2fe3dc1123e24fd4c75a35a15367f1ff58d0d41c480f44",
+      "bytes": 106
+    },
+    {
+      "path": "frontend/app/student/page.tsx",
+      "sha256": "6e1df647e9342d2269c878d7cb8823824663e7d5a13a4a616ba3a97eefceb273",
+      "bytes": 123
+    },
+    {
+      "path": "frontend/components/admin.tsx",
+      "sha256": "2538ecc44ad0379dbf411dafc1e00611392b1057c2cce82a371b13a5e567e236",
+      "bytes": 5639
+    },
+    {
+      "path": "frontend/components/auth-form.tsx",
+      "sha256": "31bd6fd485e4aff89cb1e78ed76df4bc3f0a2048dd53a319196fc04766537288",
+      "bytes": 3357
+    },
+    {
+      "path": "frontend/components/auth-provider.tsx",
+      "sha256": "8f8253cb50d5cc0f51b604bac4135be3236ee7a40d772fe3dae3d7f9c6b5f920",
+      "bytes": 1403
+    },
+    {
+      "path": "frontend/components/dashboard.tsx",
+      "sha256": "bbd94247a622f2f047c4635f37cfaad57b88f5987e38abce59394c350724fe30",
+      "bytes": 1899
+    },
+    {
+      "path": "frontend/components/event-detail.tsx",
+      "sha256": "a6fe8f67140d42195dcd222dc7414d9ebd0c2e9c3fc769738ffaa6de86d1639d",
+      "bytes": 3255
+    },
+    {
+      "path": "frontend/components/event-editor.tsx",
+      "sha256": "f9e37376fca2bdcab7bd8da18eff2486d5cd23365f137315ddca23d05081119c",
+      "bytes": 4475
+    },
+    {
+      "path": "frontend/components/event-report.tsx",
+      "sha256": "bcd5da63cc7331e4d52d75be472ef6973773af960e664b41c2a46c0c57a63355",
+      "bytes": 4212
+    },
+    {
+      "path": "frontend/components/events.tsx",
+      "sha256": "2cbb23f5cbb4daad0f8c7fae9578110dc34a435d1e54226a0f8d347d07c99924",
+      "bytes": 4054
+    },
+    {
+      "path": "frontend/components/manage-events.tsx",
+      "sha256": "659add496d03fcec300b03fe1ef0e3f77b7a805bb591162962ef73be44e1c6cd",
+      "bytes": 2964
+    },
+    {
+      "path": "frontend/components/my-events.tsx",
+      "sha256": "28f4ea8ecf3cfd039011345a4ca256cdfb37224e09707b877ee435e1319ed711",
+      "bytes": 2517
+    },
+    {
+      "path": "frontend/components/shell.tsx",
+      "sha256": "569f1f1c03d3d136307f9638498cc71a773b3066a7747ee47c529aacdde1bf54",
+      "bytes": 3144
+    },
+    {
+      "path": "frontend/lib/api.ts",
+      "sha256": "6ffc33377a552aa5eefc7be2dc32d5e4efc869dde624f163dda4dd28cba70a61",
+      "bytes": 3163
+    },
+    {
+      "path": "frontend/lib/use-api.ts",
+      "sha256": "e4bf1d5d5c5f5a4ce130c4a8c800e11b17ec00202cebc820bd0a35b0bf9d1752",
+      "bytes": 1215
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "sha256": "f919486a85156b8337dcb02eb089b127a50054b5e948102e4788528dc5e59dc3",
+      "bytes": 532
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "bcdf593ace8b01c21dd81ee4ebfcd1d62a5a9be1767fe37945d8a1ccb967f676",
+      "bytes": 236473
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "22667f4e79d9dd8372b3c075646756189c137f121fd66fb66976a33a76a2f562",
+      "bytes": 532
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "be18523b23b78b6e1a876ddd107d330f0168bddf09d751b57e0b5edce69c66f3",
+      "bytes": 666
+    }
+  ]
+}

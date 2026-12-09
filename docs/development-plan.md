@@ -1,50 +1,20 @@
-# Development plan
+# Remaining work after this package
 
-Only Step 1 documentation is complete in this package. Later milestones remain pending.
-
-| Step | Work | Completion evidence |
-| --- | --- | --- |
-| 1 | Select stack and align documentation | README, architecture decision, and paper replacement text |
-| 2 | Verify PHP/Composer/Node, install dependencies, configure MySQL, run starters | Both applications start; migrations run against MySQL; setup instructions verified |
-| 3 | Connect frontend/backend and deploy starter | Live frontend fetches a live backend response; persistent database configured |
-| 4 | Finalize rules and collect existing-process evidence | Requirements checklist, actual role assignments, observation/consultation notes |
-| 5 | Implement business schema, models, relationships, seed data | Migrations and seeders succeed; ERD matches schema |
-| 6 | Implement Sanctum authentication and permissions | Three roles can login/logout; sessions survive refresh; unauthorized requests fail |
-| 7 | Implement event-to-registration workflow | Organizer publishes; student registers and sees saved registration in My Events |
-| 8 | Enforce registration exceptions | Duplicate, deadline, full-event, cancellation, re-registration, and last-seat checks pass |
-| 9 | Implement manual attendance | Organizer records attendance; student sees Present; finalization handles unrecorded registrants |
-| 10 | Complete organizer/admin management | Ownership, categories, account activation, cancellation, and safe history retention work |
-| 11 | Add report and interface polish | Event report, responsive screens, search/filter, empty/loading/error states |
-| 12 | Verify deployed behavior | Main workflow and important failure cases pass; redeploy preserves records/uploads |
-| 13 | Finish paper and presentation | Actual screenshots, diagrams, results, references, credentials, rehearsed live demo |
-| 14 | Add approved Final enhancement | Midterm release preserved; approved improvement deployed and documented |
-
-## Team assignments
-
-Assign one named lead per required role; names have not been assigned by this package.
-
-| Required role | Initial responsibility |
+| Area | State / next action |
 | --- | --- |
-| System Analyst / Project Leader | Existing-process evidence, requirements, scope, coordination, deployment planning |
-| Frontend Developer / UI-UX Designer | Next.js screens, forms, navigation, responsive states |
-| Backend / Database Developer | Laravel endpoints, MySQL schema, authentication, authorization, business rules |
-| Documentation Writer / Researcher | Paper alignment, diagrams, screenshots, source records, presentation coordination |
+| Stack, schema, relationships, local demo data | Existing work retained |
+| Authentication, roles, event workflows, attendance, admin, reports | Replacement code implemented and locally checked |
+| Install into your current checkout | Manual copy, dependency installation and local migration; preserve existing configuration |
+| Local acceptance | Walk through all three roles against your XAMPP database |
+| Persistent production banners | STOP: select storage provider/bucket and private credentials |
+| Production administrator | STOP: enter a named account privately through the CLI command |
+| Render/TiDB rollout | Apply environment settings, back up data, deploy backend then frontend, verify actual cookies/data/storage |
+| Existing-system analysis | Actual organizer/student observation or interview, date, method, findings and limitations |
+| Team work | Named leads and accurate individual contributions; do not infer work from roles |
+| Paper and slides | Actual screenshots, final diagrams, honest findings, source references, required presentation items |
+| Final emerging technology | Instructor approval needed; preserve baseline release before adding an improvement |
+| Password recovery | Email provider/delivery and reset flow still pending |
 
-All members contribute and must explain their own work and the overall application.
+Suggested order: install → local acceptance → resolve production inputs → deploy/verify → capture evidence → finish paper/defense → approved Final improvement.
 
-## Initial rules to finalize in Step 4
-
-- Public signup creates students; admin grants organizer access.
-- Organizers manage only their own events; admin oversight is explicit.
-- Published, eligible events accept immediate registration.
-- NULL capacity means unlimited; count active registrations only.
-- Student cancellation is allowed before the registration deadline.
-- Re-registration reuses the existing cancelled row when eligible.
-- Event cancellation preserves registration history.
-- No attendance row means Not yet recorded; it does not mean Absent.
-- Manual attendance opens at event start; finalization after event end marks remaining active registrants absent.
-- Password recovery requires working email delivery if included.
-
-## Scheduling dependencies
-
-Both printed course deadlines are November 30, 2026. Obtain the actual submission/defense schedule from the adviser. No extension is assumed. Seek emerging-technology approval early while continuing baseline work; implementation is Step 14.
+No new deadline or extension is assumed. Confirm the actual submission schedule with your adviser.
