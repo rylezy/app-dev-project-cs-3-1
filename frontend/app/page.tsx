@@ -1,5 +1,2 @@
-import { LandingPage } from "@/components/landing";
-
-export default function Page() {
-  return <LandingPage />;
-}
+import { EventCatalogue } from "@/components/events";
+export default function Page() { return <EventCatalogue />; }
