@@ -7,42 +7,7 @@ import { useApi } from "@/lib/use-api";
 import { Notice } from "./shell";
 export function Badge({ value }: { value: string }) { return <span className={`badge ${value}`}>{value.replaceAll("_", " ")}</span>; }
 export function EventCard({ event }: { event: EventRecord }) {
-  return (
-    <article className="card">
-      <div className={`cover ${event.banner_url ? "photo" : ""}`}>
-        {event.banner_url
-          ? <Image unoptimized width={1200} height={600} src={event.banner_url} alt="" />
-          : <>
-            <span>{event.category.name.slice(0, 2).toUpperCase()}</span>
-            <span className="grid size-10 shrink-0 grid-cols-1 place-items-center rounded-full bg-white/40">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-            </span>
-          </>}
-      </div>
-      <div className="card-body">
-        <Badge value={event.category.name} />
-        <h2><Link href={`/events/${event.id}`}>{event.title}</Link></h2>
-        <div className="meta">
-          <span className="flex min-w-0 items-center gap-2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-            <span>{when(event.starts_at)}</span>
-          </span>
-          <span className="flex min-w-0 items-center gap-2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
-            <span>{event.venue}</span>
-          </span>
-          <span>{event.capacity === null ? "Open capacity" : `${Math.max(0,event.capacity-event.active_registrations_count)} slots remaining`}</span>
-        </div>
-        <div className="toolbar">
-          <span className="small muted">By {event.organizer.name}</span>
-          <Link className="link small inline-flex items-center gap-1" href={`/events/${event.id}`}>
-            View event
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
+  return <article className="card"><div className={`cover ${event.banner_url ? "photo" : ""}`}>{event.banner_url ? <Image unoptimized width={1200} height={600} src={event.banner_url} alt="" /> : <><span>{event.category.name.slice(0, 2).toUpperCase()}</span><span style={{fontSize:16}}>↗</span></>}</div><div className="card-body"><Badge value={event.category.name} /><h2><Link href={`/events/${event.id}`}>{event.title}</Link></h2><div className="meta"><span>◷ {when(event.starts_at)}</span><span>⌖ {event.venue}</span><span>{event.capacity === null ? "Open capacity" : `${Math.max(0,event.capacity-event.active_registrations_count)} slots remaining`}</span></div><div className="toolbar"><span className="small muted">By {event.organizer.name}</span><Link className="link small" href={`/events/${event.id}`}>View event →</Link></div></div></article>;
 }
 export function Pagination({ page, last, change }: { page: number; last: number; change: (n: number) => void }) { return last > 1 ? <div className="pagination"><button className="secondary" disabled={page <= 1} onClick={() => change(page-1)}>Previous</button><span>Page {page} of {last}</span><button className="secondary" disabled={page >= last} onClick={() => change(page+1)}>Next</button></div> : null; }
 export function EventCatalogue() {
