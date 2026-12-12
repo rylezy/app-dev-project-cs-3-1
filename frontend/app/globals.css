@@ -781,4 +781,12 @@ a:focus-visible {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+.qr-ticket { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.qr-image { display: inline-block; max-width: 100%; padding: 16px; background: white; border-radius: 12px; }
+.qr-image svg { display: block; width: 100%; height: auto; }
+.qr-ticket textarea { min-height: 85px; overflow-wrap: anywhere; font-size: 12px; }
+.qr-preview { width: 100%; max-width: 480px; border-radius: 12px; background: #111; }
+.qr-code-form { margin-top: 20px; }
+.qr-code-form input { flex: 1; min-width: 180px; }
 }

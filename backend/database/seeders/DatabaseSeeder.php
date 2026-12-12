@@ -118,6 +118,14 @@ class DatabaseSeeder extends Seeder
             $now = now()->startOfMinute();
 
             $eventDefinitions = [
+                'ongoing' => [
+                    'organizer' => $organizer,
+                    'title' => '[DEMO] Ongoing Campus Workshop',
+                    'category' => 'Workshop',
+                    'starts_at' => $now->copy()->subHour(),
+                    'capacity' => 50,
+                    'status' => 'published',
+                ],
                 'open' => [
                     'organizer' => $organizer,
                     'title' => '[DEMO] Technology Seminar',
@@ -195,6 +203,7 @@ class DatabaseSeeder extends Seeder
              * Registration examples.
              */
             $registrationDefinitions = [
+                [$student1, 'ongoing', 'registered'],
                 [$student1, 'open', 'registered'],
                 [$student3, 'open', 'cancelled'],
                 [$student2, 'full', 'registered'],

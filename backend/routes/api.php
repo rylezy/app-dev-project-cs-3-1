@@ -5,6 +5,7 @@ use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\QrAttendanceController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
     }
     Route::middleware('role:student')->group(function (): void {
         Route::get('/registrations', [RegistrationController::class, 'index']);
+        Route::get('/registrations/{registration}/ticket', [QrAttendanceController::class, 'ticket']);
         Route::post('/events/{event}/registrations', [RegistrationController::class, 'store']);
         Route::post('/registrations/{registration}/cancel', [RegistrationController::class, 'cancel']);
     });
@@ -31,6 +33,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::post('/events/{event}/cancel', [EventController::class, 'cancel']);
         Route::get('/events/{event}/report', [AttendanceController::class, 'report']);
         Route::post('/events/{event}/attendance/{registration}', [AttendanceController::class, 'store']);
+        Route::post('/events/{event}/qr-check-in', [QrAttendanceController::class, 'scan'])->middleware('throttle:60,1');
         Route::post('/events/{event}/finalize', [AttendanceController::class, 'finalize']);
     });
     Route::prefix('admin')->middleware('role:admin')->group(function (): void {
@@ -38,6 +41,6 @@ Route::middleware(['auth:sanctum', 'active'])->group(function (): void {
         Route::patch('/users/{user}', [AdminController::class, 'updateUser']);
         Route::get('/categories', [AdminController::class, 'categories']);
         Route::post('/categories', [AdminController::class, 'storeCategory']);
-        Route::patch('/categories/{category}',[AdminController::class, 'updateCategory']);
+        Route::patch('/categories/{category}', [AdminController::class, 'updateCategory']);
     });
 });

@@ -120,9 +120,20 @@ class EventController extends Controller
             $user = $request->user('sanctum');
             abort_unless($user && $user->can('manage', $event), 404);
         }
-        abort_unless($event->banner_path && Storage::disk(config('eventify.banner_disk'))->exists($event->banner_path), 404);
+        if ($event->banner_path === 'database') {
+            $banner = DB::table('event_banners')->where('event_id', $event->id)->first();
+            abort_unless($banner, 404);
 
-        return Storage::disk(config('eventify.banner_disk'))->response($event->banner_path, null, ['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, max-age=300']);
+            return response()->stream(fn () => print (base64_decode($banner->contents, true)), 200, [
+                'Content-Type' => $banner->mime_type,
+                'X-Content-Type-Options' => 'nosniff',
+                'Cache-Control' => 'private, no-store',
+            ]);
+        }
+        $disk = config('eventify.banner_disk') === 'database' ? 'public' : config('eventify.banner_disk');
+        abort_unless($event->banner_path && Storage::disk($disk)->exists($event->banner_path), 404);
+
+        return Storage::disk($disk)->response($event->banner_path, null, ['X-Content-Type-Options' => 'nosniff', 'Cache-Control' => 'private, max-age=300']);
     }
 
     private function query(): Builder
@@ -146,13 +157,35 @@ class EventController extends Controller
             return;
         }
         $disk = config('eventify.banner_disk');
-        abort_if(app()->isProduction() && $disk !== 's3', 503, 'Persistent banner storage must be configured before uploading in production.');
+        if ($disk === 'database') {
+            DB::transaction(function () use ($request, $event): void {
+                if ($request->hasFile('banner')) {
+                    $file = $request->file('banner');
+                    DB::table('event_banners')->updateOrInsert(['event_id' => $event->id], [
+                        'mime_type' => $file->getMimeType(),
+                        'contents' => base64_encode($file->getContent()),
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                    $event->banner_path = 'database';
+                } else {
+                    DB::table('event_banners')->where('event_id', $event->id)->delete();
+                    $event->banner_path = null;
+                }
+                $event->save();
+            });
+
+            return;
+        }
+        abort_if(app()->isProduction() && $disk !== 's3', 503, 'Choose database or S3 storage for persistent production banners.');
         $old = $event->banner_path;
         $path = $request->hasFile('banner') ? $request->file('banner')->store('event-banners', $disk) : null;
         abort_if($request->hasFile('banner') && ! $path, 503, 'The banner could not be stored.');
         $event->banner_path = $path;
         $event->save();
-        if ($old) {
+        if ($old === 'database') {
+            DB::table('event_banners')->where('event_id', $event->id)->delete();
+        } elseif ($old) {
             DB::afterCommit(fn () => Storage::disk($disk)->delete($old));
         }
     }

@@ -35,8 +35,8 @@ export function LandingPage() {
     const form = new FormData(event.currentTarget);
     const subject = encodeURIComponent(`SorSU Eventify inquiry from ${form.get("name")}`);
     const body = encodeURIComponent(`Name: ${form.get("name")}\nEmail: ${form.get("email")}\n\n${form.get("message")}`);
-    window.location.href = `mailto:?subject=${subject}&body=${body}`;
-    setContactMessage("Your email app should open with your message. Add a recipient before sending.");
+    window.location.href = `mailto:cict@sorsu.edu.ph?subject=${subject}&body=${body}`;
+    setContactMessage("Your email app should open with your message addressed to the CICT office.");
   }
 
   return (
@@ -174,7 +174,7 @@ export function LandingPage() {
           <div>
             <span className="text-sm font-bold uppercase tracking-[0.18em] text-sorsu-maroon dark:text-sorsu-gold">Get in touch</span>
             <h2 className="mt-3 font-display text-3xl font-bold text-charcoal dark:text-white md:text-4xl">Have a question or an event idea?</h2>
-            <p className="mt-4 max-w-md leading-7 text-stone-600 dark:text-stone-300">Send a note to the campus events team. Your email app will open with your message ready to send.</p>
+            <p className="mt-4 max-w-md leading-7 text-stone-600 dark:text-stone-300">Contact the College of Information and Communication Technology office at cict@sorsu.edu.ph. Your email app will open with your message ready to send.</p>
             <p className="mt-6 text-sm text-stone-500 dark:text-stone-400">SorSU Bulan Campus · Sorsogon State University</p>
           </div>
           <form onSubmit={prepareEmail} className="rounded-2xl border border-stone-200 bg-white p-6 shadow-lg shadow-stone-900/5 dark:border-slate-700 dark:bg-slate-800 sm:p-8">

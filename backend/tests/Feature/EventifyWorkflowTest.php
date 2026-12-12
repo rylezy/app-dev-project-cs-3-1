@@ -266,12 +266,14 @@ class EventifyWorkflowTest extends TestCase
 
     public function test_banner_upload_and_unsafe_file_rejection(): void
     {
+        config(['eventify.banner_disk' => 'public']);
         Storage::fake('public');
         $template = $this->event();
         $this->loginAs($template->organizer, 'web');
-        $response = $this->post('/api/events', [...$this->eventPayload($template), 'banner' => UploadedFile::fake()->image('banner.png')], ['Accept' => 'application/json']);
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a9WQAAAAASUVORK5CYII=');
+        $response = $this->post('/api/events', [...$this->eventPayload($template), 'banner' => UploadedFile::fake()->createWithContent('banner.png', $png)], ['Accept' => 'application/json']);
         $response->assertCreated();
         Storage::disk('public')->assertExists($response->json('banner_path'));
-        $this->post('/api/events',[...$this->eventPayload($template), 'banner' => UploadedFile::fake()->create('unsafe.svg',1,'image/svg+xml')],['Accept' => 'application/json'])->assertUnprocessable();
+        $this->post('/api/events', [...$this->eventPayload($template), 'banner' => UploadedFile::fake()->create('unsafe.svg', 1, 'image/svg+xml')], ['Accept' => 'application/json'])->assertUnprocessable();
     }
 }
